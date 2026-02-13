@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Kiss Day, Jaan! 💋</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff1744;
+            --secondary: #ff4569;
+            --accent: #ff80ab;
+            --dark: #1a0612;
+            --light: #fff0f3;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0612 0%, #2d1321 50%, #4a1e35 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.3);
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-top: 10px;
+        }
+
+        /* Main kiss interaction */
+        .kiss-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 128, 171, 0.2);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+            box-shadow: 0 20px 60px rgba(255, 23, 68, 0.2);
+        }
+
+        .kiss-emoji {
+            font-size: 150px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.5));
+        }
+
+        .kiss-emoji:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .kiss-emoji.kissed {
+            animation: kiss-bounce 0.6s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes kiss-bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.3) rotate(-15deg);
+            }
+            75% {
+                transform: scale(1.3) rotate(15deg);
+            }
+        }
+
+        .kiss-instruction {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: var(--accent);
+        }
+
+        .kiss-counter {
+            font-size: 1.5rem;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Love messages */
+        .messages-section {
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.1), rgba(255, 128, 171, 0.1));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            backdrop-filter: blur(5px);
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .message-card:nth-child(1) { animation-delay: 0.9s; }
+        .message-card:nth-child(2) { animation-delay: 1.1s; }
+        .message-card:nth-child(3) { animation-delay: 1.3s; }
+        .message-card:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes slideIn {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .message-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .message-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Distance counter */
+        .distance-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: rgba(255, 23, 68, 0.1);
+            border-radius: 20px;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .distance-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .distance-text {
+            font-size: 1.3rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Kiss burst effect */
+        .kiss-burst {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            z-index: 1000;
+            animation: burst 1s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2) rotate(360deg) translateY(-100px);
+            }
+        }
+
+        /* Photo frame */
+        .photo-frame {
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            border: 5px solid var(--accent);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 40px rgba(255, 23, 68, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 128, 171, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            .kiss-emoji {
+                font-size: 100px;
+            }
+            .photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <header>
+            <h1>Happy Kiss Day! 💋</h1>
+            <p class="subtitle">To My Jaan ❤️</p>
+        </header>
+
+        <div class="kiss-section">
+            <div class="photo-frame">
+                💑
+            </div>
+            <div class="kiss-emoji" id="kissEmoji">💋</div>
+            <p class="kiss-instruction">Click the kiss to send me love!</p>
+            <p class="kiss-counter">Kisses Sent: <span id="kissCount">0</span></p>
+        </div>
+
+        <div class="distance-section">
+            <h2>Even Miles Apart...</h2>
+            <p class="distance-text">
+                "Distance means so little when someone means so much. Every day, I send you a thousand kisses through the wind, hoping they reach your heart. 💕"
+            </p>
+        </div>
+
+        <div class="messages-section">
+            <div class="message-card">
+                <h3>💖 Every Moment</h3>
+                <p>Though we're miles apart, you're always in my heart. Each kiss I send travels across the distance, carrying all my love to you.</p>
+            </div>
+
+            <div class="message-card">
+                <h3>🌙 Every Night</h3>
+                <p>When I look at the stars, I know you're looking at them too. We share the same sky, the same moon, and the same love that knows no boundaries.</p>
+            </div>
+
+            <div class="message-card">
+                <h3>🌅 Every Morning</h3>
+                <p>I wake up thinking of you, and I go to sleep dreaming of the day when distance won't matter anymore. Until then, my kisses bridge the gap.</p>
+            </div>
+
+            <div class="message-card">
+                <h3>💝 Forever & Always</h3>
+                <p>No matter how far apart we are, my love for you only grows stronger. You're my today and all of my tomorrows. Happy Kiss Day, my Jaan!</p>
+            </div>
+        </div>
+
+        <footer>
+            Made with endless love for you ❤️
+        </footer>
+    </div>
+
+    <script>
+        // Floating hearts background
+        const heartsBg = document.getElementById('heartsBg');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💘', '💝', '💋'];
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsBg.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 800);
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+
+        // Kiss interaction
+        const kissEmoji = document.getElementById('kissEmoji');
+        const kissCountDisplay = document.getElementById('kissCount');
+        let kissCount = 0;
+
+        kissEmoji.addEventListener('click', function(e) {
+            kissCount++;
+            kissCountDisplay.textContent = kissCount;
+
+            // Add kissed animation
+            this.classList.add('kissed');
+            setTimeout(() => this.classList.remove('kissed'), 600);
+
+            // Create burst effect
+            createKissBurst(e.clientX, e.clientY);
+
+            // Play sound effect (silent animation for now)
+            createRipple(e.clientX, e.clientY);
+        });
+
+        function createKissBurst(x, y) {
+            const burstEmojis = ['💋', '💕', '❤️', '💖'];
+            const count = 8;
+
+            for (let i = 0; i < count; i++) {
+                const burst = document.createElement('div');
+                burst.className = 'kiss-burst';
+                burst.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                burst.style.left = x + 'px';
+                burst.style.top = y + 'px';
+                burst.style.animationDelay = (i * 0.05) + 's';
+                
+                const angle = (360 / count) * i;
+                const distance = 100;
+                const radians = angle * Math.PI / 180;
+                const translateX = Math.cos(radians) * distance;
+                const translateY = Math.sin(radians) * distance;
+                
+                burst.style.setProperty('--tx', translateX + 'px');
+                burst.style.setProperty('--ty', translateY + 'px');
+                
+                document.body.appendChild(burst);
+                setTimeout(() => burst.remove(), 1000);
+            }
+        }
+
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.border = '2px solid var(--primary)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            ripple.style.zIndex = '999';
+            
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Sweet messages that appear when kissing a lot
+        const sweetMessages = [
+            "Sending this kiss across the miles! 💋",
+            "You're my favorite person! ❤️",
+            "Miss you so much, Jaan! 💕",
+            "Can't wait to be with you! 💖",
+            "You make my heart smile! 😊",
+            "Thinking of you always! 💭",
+            "You're my everything! 💝",
+            "Love you to the moon and back! 🌙"
+        ];
+
+        let messageIndex = 0;
+        kissEmoji.addEventListener('click', function() {
+            if (kissCount % 5 === 0 && kissCount > 0) {
+                showSweetMessage();
+            }
+        });
+
+        function showSweetMessage() {
+            const message = document.createElement('div');
+            message.textContent = sweetMessages[messageIndex % sweetMessages.length];
+            message.style.position = 'fixed';
+            message.style.top = '50%';
+            message.style.left = '50%';
+            message.style.transform = 'translate(-50%, -50%)';
+            message.style.background = 'rgba(255, 23, 68, 0.95)';
+            message.style.color = 'white';
+            message.style.padding = '20px 40px';
+            message.style.borderRadius = '15px';
+            message.style.fontSize = '1.5rem';
+            message.style.fontFamily = "'Dancing Script', cursive";
+            message.style.zIndex = '10000';
+            message.style.animation = 'fadeInUp 0.5s ease, fadeOut 0.5s ease 2s forwards';
+            message.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            
+            document.body.appendChild(message);
+            setTimeout(() => message.remove(), 2500);
+            messageIndex++;
+        }
+
+        // Add fadeOut animation
+        const fadeOutStyle = document.createElement('style');
+        fadeOutStyle.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translate(-50%, -60%);
+                }
+            }
+        `;
+        document.head.appendChild(fadeOutStyle);
+    </script>
+</body>
+</html>
